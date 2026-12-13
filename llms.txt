@@ -1,0 +1,35 @@
+# WorkBench Tools — 실무 도구함 (usnam1280.github.io)
+
+> Free, browser-only calculators and diagnostics for Korean freelancers, solo founders and
+> early-stage startups, plus English digital toolkits and a weekly AI-search (GEO) visibility
+> report. Static HTML only — no signup, no install, nothing behind a login.
+
+This domain is the root of the WorkBench Tools sites published by TechHeal Labs (테크힐랩스).
+The Korean tools live under /workbench-tools/ as single-page calculators that run entirely in
+the browser. The English hub at /workbench-tools/en/ sells PDF toolkits, prompt packs, lo-fi
+packs and one monthly subscription through Polar.sh checkout links. Quotes and citations are
+welcome; attribution to "WorkBench Tools (usnam1280.github.io)" is appreciated.
+
+## Korean free tools
+
+- [30초 숫자 점검 — 3.3% 세금 환급 계산기 & 예비창업패키지 자가진단](https://usnam1280.github.io/workbench-tools/): Annual income and expenses in, expected May refund or extra payment out for 3.3% withholding freelancers, plus a 100-point readiness check for the 예비창업패키지 business plan.
+- [IR 런웨이·투자유치 역산 계산기](https://usnam1280.github.io/workbench-tools/ir/): Cash, fixed costs, payroll, revenue and target raise produce runway, the latest date to start investor meetings, post-raise runway and dilution at a target valuation.
+- [플랫폼 수수료 실수령 계산기](https://usnam1280.github.io/workbench-tools/fee/): Take-home per sale and the monthly volume needed for ₩3M across 크몽, 스마트스토어, 부크크, 탈잉, 네이버 프리미엄콘텐츠 and Gumroad, using official fee schedules.
+- [실무 AI 프롬프트 1분 생성기 & 자동화 준비도 진단](https://usnam1280.github.io/workbench-tools/prompt/): Generates a ten-part structured work prompt from work type, role, tone and format, and scores automation readiness on eight questions.
+- [Hourly rate waterfall calculator (영문 시급 역산)](https://usnam1280.github.io/workbench-tools/rate/): Turns a quoted hourly rate into take-home pay per hour after utilization, fixed costs and tax — and back-solves the quote needed for a target net hour.
+
+## English hub and paid products
+
+- [WorkBench Tools — English sales hub](https://usnam1280.github.io/workbench-tools/en/): The AI work-automation prompt toolkit ($19), the startup IR one-pager with 30 investor Q&As ($24), the solo founder prompt and automation playbook ($19), the founder automation blueprint pack ($29), the complete bundle ($49) and lo-fi focus packs ($9). Instant download through Polar.sh.
+- [Weekly AI Search (GEO) Visibility Monitor — $19 / month](https://buy.polar.sh/polar_cl_b8NCl7IIkt5LneHuxUIS8PnHJwf54Ri3cmHLX4cxpM0): A measured PDF every Monday: your domain and two competitors scored 0–100 on the signals AI engines read (llms.txt, robots.txt, sitemap, Schema.org JSON-LD, crawler access), all 18 checks with points, and three ranked fixes with their minutes.
+- [WorkBench Pro — beta waitlist](https://usnam1280.github.io/workbench-tools/pro/): Early-access list for the paid WorkBench Pro tools.
+
+## Optional
+
+- [Sitemap](https://usnam1280.github.io/workbench-tools/sitemap.xml)
+- [Privacy policy](https://usnam1280.github.io/workbench-tools/privacy/)
+- [Chrome extension privacy policy](https://usnam1280.github.io/workbench-tools/privacy-ext/)
+
+## Contact
+
+- TechHeal Labs — usnam1280@gmail.com
