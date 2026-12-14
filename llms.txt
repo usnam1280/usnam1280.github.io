@@ -26,6 +26,7 @@ welcome; attribution to "WorkBench Tools (usnam1280.github.io)" is appreciated.
 
 ## Optional
 
+- [Write-up — Why AI crawlers skip your site (Dev.to)](https://dev.to/techheallabs/why-ai-crawlers-skip-your-site-82-100-on-an-18-check-audit-and-the-json-ld-bug-that-mattered-12pb): How the same 18 checks scored this domain 82, 88 and finally 100, and the Schema.org `Organization.url` bug that made a JSON-LD block ineligible for rich results.
 - [Sitemap](https://usnam1280.github.io/workbench-tools/sitemap.xml)
 - [Privacy policy](https://usnam1280.github.io/workbench-tools/privacy/)
 - [Chrome extension privacy policy](https://usnam1280.github.io/workbench-tools/privacy-ext/)
