@@ -26,6 +26,9 @@ button{background:var(--accent);color:#04211c;font-size:16px}
 .cta.secondary{background:transparent;color:var(--text);border:1px solid var(--line)}
 #result{display:none;margin-top:20px;border-radius:16px;padding:22px;background:#0f2a28;border:1px solid var(--accent)}
 #score{font-size:44px;font-weight:900;line-height:1}
+.result-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.result-actions .cta{margin:0}
+#copy-status{margin:10px 0 0}
 table{width:100%;border-collapse:collapse;font-size:14px}th,td{border-bottom:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}
 details{border-bottom:1px solid var(--line);padding:14px 0}summary{cursor:pointer;font-weight:700}
 .small{color:var(--muted);font-size:14px}
@@ -36,7 +39,7 @@ details{border-bottom:1px solid var(--line);padding:14px 0}summary{cursor:pointe
 <main>
 <p class="eyebrow">AGENT GUARDIAN · 무료 자가진단</p>
 <h1>당신의 AI 에이전트,<br>지금 안전하게 일하고 있습니까?</h1>
-<p class="lead">권한 과다, 승인 없는 외부 발송, 비용 폭주를 10문항으로 점검하세요. 답변은 이 브라우저 안에서만 계산되며 서버에 저장되지 않습니다.</p>
+<p class="lead">AI 에이전트 운영 로그 점검·리포트를 시작하기 전, 권한 과다, 승인 없는 외부 발송, 비용 폭주를 10문항으로 확인하세요. 답변은 이 브라우저 안에서만 계산되며 서버에 저장되지 않습니다.</p>
 
 <section class="grid" aria-label="주요 위험">
 <article class="card"><h3>권한 과다·비밀 노출</h3><p>필요 이상의 도구 권한과 로그 속 비밀키는 사고 범위를 키웁니다.</p></article>
@@ -55,11 +58,18 @@ details{border-bottom:1px solid var(--line);padding:14px 0}summary{cursor:pointe
 <h2 id="grade"></h2>
 <p id="advice"></p>
 <p id="missing"></p>
+<div class="result-actions">
+<a class="cta" id="inquiry-mail" href="mailto:usnam1280@gmail.com?subject=%5BAgent%20Guardian%5D%20%EB%AC%B4%EB%A3%8C%20%EC%A7%84%EB%8B%A8%20%EB%AC%B8%EC%9D%98">이 결과로 진단 문의하기</a>
+<button type="button" id="copy-inquiry">문의 내용 복사하기</button>
+<a class="cta secondary" href="#sample">샘플 리포트 먼저 보기</a>
+</div>
+<p class="small">문의 버튼은 사용자의 메일 앱을 열 뿐, 이 페이지가 답변을 저장하거나 자동 발송하지 않습니다. 비밀키와 고객 개인정보는 보내지 마세요.</p>
+<p class="small" id="copy-status" role="status" aria-live="polite"></p>
 </div>
 </fieldset>
 </form>
 
-<section class="card">
+<section class="card" id="sample">
 <h2>유료 진단에서는 무엇을 받나요?</h2>
 <p>가상 사례 기준 샘플입니다. 실제 고객 사례가 아닙니다.</p>
 <table>
@@ -73,8 +83,10 @@ details{border-bottom:1px solid var(--line);padding:14px 0}summary{cursor:pointe
 </tbody>
 </table>
 <p>산출물: 진단 리포트, 우선순위 액션 목록, 30일 개선 로드맵, 모니터링 전환 판단 기준.</p>
-<a class="cta" href="https://usnam.gumroad.com/l/ugvssx?utm_source=agentguardian&amp;utm_medium=diagnosis&amp;utm_campaign=agent_guardian_mvp">AI·클라우드 진단 신청 ($149)</a>
+<a class="cta" href="https://kmong.com/gig/907682">국내 문의·결제: 크몽에서 시작하기</a>
+<a class="cta secondary" href="https://usnam.gumroad.com/l/ugvssx?utm_source=agentguardian&amp;utm_medium=diagnosis&amp;utm_campaign=agent_guardian_mvp">AI·클라우드 진단 신청 ($149)</a>
 <a class="cta secondary" href="https://usnam.gumroad.com/l/qqbhfk?utm_source=agentguardian&amp;utm_medium=diagnosis&amp;utm_campaign=agent_guardian_mvp">플로우랩 구축 보기 ($149)</a>
+<p class="small">국내 기업은 크몽 경로를 먼저 확인하세요. 해외 카드 결제는 Gumroad를 이용할 수 있습니다.</p>
 </section>
 
 <section>
@@ -121,6 +133,26 @@ document.getElementById('diagnosis').addEventListener('submit',e=>{
  document.getElementById('grade').textContent=grade;
  document.getElementById('advice').textContent=advice;
  document.getElementById('missing').textContent=missing.length?'우선 보완: '+missing.slice(0,3).join(' · '):'10개 항목을 모두 갖췄습니다.';
+ const params=new URLSearchParams(window.location.search);
+ const source=['utm_source','utm_medium','utm_campaign'].map(key=>key+'='+(params.get(key)||'미확인')).join(', ');
+ const inquiry=[
+  '[Agent Guardian 무료 진단 문의]','',
+  '자가진단 점수: '+score+' / 100 ('+grade+')',
+  '우선 보완: '+(missing.length?missing.slice(0,3).join(' · '):'없음'),
+  '유입 경로: '+source,'',
+  '에이전트 수와 용도:',
+  '현재 행동 로그 유무:',
+  '가장 걱정되는 사고 유형:',
+  '희망 일정:','',
+  '비밀키와 고객 개인정보는 첨부하지 않았습니다.'
+ ].join('\n');
+ const subject='[Agent Guardian] 무료 진단 문의 - '+score+'점 '+grade;
+ document.getElementById('inquiry-mail').href='mailto:usnam1280@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(inquiry);
+ document.getElementById('copy-inquiry').onclick=async()=>{
+   const status=document.getElementById('copy-status');
+   try{await navigator.clipboard.writeText(inquiry);status.textContent='문의 내용을 복사했습니다. 원하는 문의 채널에 붙여넣어 주세요.';}
+   catch(error){status.textContent='복사에 실패했습니다. 메일 문의 버튼을 이용해 주세요.';}
+ };
  document.getElementById('result').style.display='block';
  document.getElementById('result').scrollIntoView({behavior:'smooth',block:'center'});
 });
