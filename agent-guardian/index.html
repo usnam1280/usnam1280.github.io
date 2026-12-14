@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Guardian 무료 자가진단 — 당신의 AI 에이전트, 안전하게 일하고 있습니까?</title>
+<meta name="description" content="AI 에이전트의 권한, 승인, 로그, 비용 통제를 10문항으로 무료 점검하세요. 답변은 서버에 저장되지 않습니다.">
+<style>
+:root{--bg:#0b1220;--card:#121c30;--line:#24314d;--text:#eef2f8;--muted:#a9b6ca;--accent:#2dd4bf;--warn:#fbbf24;--danger:#fb7185}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
+main{max-width:880px;margin:0 auto;padding:48px 20px 72px}
+.eyebrow{color:var(--accent);font-weight:700;letter-spacing:.08em;font-size:13px}
+h1{font-size:clamp(30px,6vw,52px);line-height:1.15;margin:12px 0}
+.lead{color:var(--muted);font-size:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:28px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.card h3{margin-top:0}
+fieldset{border:1px solid var(--line);border-radius:16px;padding:20px;margin:28px 0;background:var(--card)}
+legend{font-weight:800;font-size:20px;padding:0 8px}
+.q{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.q:last-of-type{border-bottom:0}
+.choices{white-space:nowrap}.choices label{margin-left:10px;cursor:pointer}
+button,.cta{display:inline-block;border:0;border-radius:999px;padding:13px 22px;font-weight:800;cursor:pointer;text-decoration:none}
+button{background:var(--accent);color:#04211c;font-size:16px}
+.cta{background:#fff;color:#0b1220;margin:6px 6px 6px 0}
+.cta.secondary{background:transparent;color:var(--text);border:1px solid var(--line)}
+#result{display:none;margin-top:20px;border-radius:16px;padding:22px;background:#0f2a28;border:1px solid var(--accent)}
+#score{font-size:44px;font-weight:900;line-height:1}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{border-bottom:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}
+details{border-bottom:1px solid var(--line);padding:14px 0}summary{cursor:pointer;font-weight:700}
+.small{color:var(--muted);font-size:14px}
+@media(max-width:640px){.q{align-items:flex-start;flex-direction:column}.choices label{margin:0 14px 0 0}table{font-size:13px}}
+</style>
+</head>
+<body>
+<main>
+<p class="eyebrow">AGENT GUARDIAN · 무료 자가진단</p>
+<h1>당신의 AI 에이전트,<br>지금 안전하게 일하고 있습니까?</h1>
+<p class="lead">권한 과다, 승인 없는 외부 발송, 비용 폭주를 10문항으로 점검하세요. 답변은 이 브라우저 안에서만 계산되며 서버에 저장되지 않습니다.</p>
+
+<section class="grid" aria-label="주요 위험">
+<article class="card"><h3>권한 과다·비밀 노출</h3><p>필요 이상의 도구 권한과 로그 속 비밀키는 사고 범위를 키웁니다.</p></article>
+<article class="card"><h3>무한 루프·비용 폭주</h3><p>반복 실패와 사용량 급증을 멈출 상한과 알림이 필요합니다.</p></article>
+<article class="card"><h3>승인 없는 실행</h3><p>외부 발송·결제·삭제는 사람 승인 게이트를 거치는 편이 안전합니다.</p></article>
+</section>
+
+<form id="diagnosis">
+<fieldset>
+<legend>10문항 자가진단</legend>
+<div id="questions"></div>
+<p class="small">모두 답한 뒤 결과를 확인하세요. 각 문항 10점입니다.</p>
+<button type="submit">내 점수 확인하기</button>
+<div id="result" role="status" aria-live="polite">
+<div id="score"></div>
+<h2 id="grade"></h2>
+<p id="advice"></p>
+<p id="missing"></p>
+</div>
+</fieldset>
+</form>
+
+<section class="card">
+<h2>유료 진단에서는 무엇을 받나요?</h2>
+<p>가상 사례 기준 샘플입니다. 실제 고객 사례가 아닙니다.</p>
+<table>
+<thead><tr><th>발견 사항</th><th>위험도</th><th>권고</th><th>우선순위</th></tr></thead>
+<tbody>
+<tr><td>승인 없는 외부 발송 가능</td><td>높음</td><td>발송 승인 게이트 추가</td><td>P0</td></tr>
+<tr><td>비밀키 로그 노출 가능성</td><td>높음</td><td>마스킹 규칙 적용</td><td>P0</td></tr>
+<tr><td>동일 작업 무한 재시도</td><td>중간</td><td>재시도 상한·알림</td><td>P1</td></tr>
+<tr><td>비용 상한 없음</td><td>중간</td><td>일 한도·경보 설정</td><td>P1</td></tr>
+<tr><td>에이전트 역할 경계 불명확</td><td>낮음</td><td>권한 분리</td><td>P2</td></tr>
+</tbody>
+</table>
+<p>산출물: 진단 리포트, 우선순위 액션 목록, 30일 개선 로드맵, 모니터링 전환 판단 기준.</p>
+<a class="cta" href="https://usnam.gumroad.com/l/ugvssx?utm_source=agentguardian&amp;utm_medium=diagnosis&amp;utm_campaign=agent_guardian_mvp">AI·클라우드 진단 신청 ($149)</a>
+<a class="cta secondary" href="https://usnam.gumroad.com/l/qqbhfk?utm_source=agentguardian&amp;utm_medium=diagnosis&amp;utm_campaign=agent_guardian_mvp">플로우랩 구축 보기 ($149)</a>
+</section>
+
+<section>
+<h2>자주 묻는 질문</h2>
+<details><summary>어떤 로그를 공유해야 하나요?</summary><p>마스킹된 행동 로그와 권한·승인 구조만으로 시작합니다. 비밀키와 고객 개인정보는 받지 않습니다.</p></details>
+<details><summary>자가진단 답변이 저장되나요?</summary><p>아니요. 이 페이지의 점수는 브라우저 안에서만 계산됩니다.</p></details>
+<details><summary>진단 후 바로 구독해야 하나요?</summary><p>아니요. 먼저 P0 조치부터 정리하고, 모니터링이 필요한 경우에만 전환을 판단합니다.</p></details>
+<details><summary>보안을 보장하나요?</summary><p>보장은 하지 않습니다. 확인 가능한 구조와 로그를 기준으로 위험과 개선 우선순위를 제시합니다.</p></details>
+<details><summary>어떤 조직에 맞나요?</summary><p>외부 발송, 결제, 고객 응대, 데이터 변경을 AI 에이전트에게 맡기기 시작한 팀에 맞습니다.</p></details>
+</section>
+
+<p class="small">Agent Guardian은 TechHeal Guardian의 행동 이상탐지 관점을 AI 에이전트 운영에 적용한 진단·모니터링 모델입니다. 이 페이지 제작에는 AI가 사용됐습니다.</p>
+</main>
+<script>
+const questions=[
+"에이전트 행동 로그를 남기고 있습니까?",
+"외부 발송·결제 전 사람 승인이 있습니까?",
+"비밀키가 로그나 저장소에 노출되지 않습니까?",
+"작업 범위와 도구 권한이 최소로 제한됐습니까?",
+"반복 실패 시 자동 중단 규칙이 있습니까?",
+"비용 상한과 알림이 있습니까?",
+"고객 개인정보 접근 기록이 남습니까?",
+"에이전트 간 역할·책임 경계가 문서화됐습니까?",
+"이상 행동 탐지·알림 채널이 있습니까?",
+"사고 시 롤백·차단 절차가 있습니까?"
+];
+const wrap=document.getElementById('questions');
+questions.forEach((text,i)=>{
+ const row=document.createElement('div');row.className='q';
+ row.innerHTML=`<span>${i+1}. ${text}</span><span class="choices"><label><input type="radio" name="q${i}" value="10" required> 예</label><label><input type="radio" name="q${i}" value="0"> 아니오</label></span>`;
+ wrap.appendChild(row);
+});
+document.getElementById('diagnosis').addEventListener('submit',e=>{
+ e.preventDefault();
+ let score=0;const missing=[];
+ questions.forEach((text,i)=>{
+   const picked=document.querySelector(`input[name="q${i}"]:checked`);
+   const value=Number(picked.value);score+=value;
+   if(value===0)missing.push(text.replace('습니까?',''));
+ });
+ const grade=score>=80?'양호':score>=50?'주의':'위험';
+ const advice=score>=80?'기본 통제가 갖춰져 있습니다. 이상탐지와 정기 점검으로 유지하세요.':score>=50?'핵심 통제가 일부 비어 있습니다. 승인 게이트와 로그 마스킹부터 보완하세요.':'사고를 막을 기본 장치가 부족합니다. 외부 실행 권한부터 제한하고 P0 조치를 먼저 하세요.';
+ document.getElementById('score').textContent=score+' / 100';
+ document.getElementById('grade').textContent=grade;
+ document.getElementById('advice').textContent=advice;
+ document.getElementById('missing').textContent=missing.length?'우선 보완: '+missing.slice(0,3).join(' · '):'10개 항목을 모두 갖췄습니다.';
+ document.getElementById('result').style.display='block';
+ document.getElementById('result').scrollIntoView({behavior:'smooth',block:'center'});
+});
+</script>
+</body>
+</html>
