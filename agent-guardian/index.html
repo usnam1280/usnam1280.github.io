@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Agent Guardian 무료 자가진단 — 당신의 AI 에이전트, 안전하게 일하고 있습니까?</title>
-<meta name="description" content="AI 에이전트의 권한, 승인, 로그, 비용 통제를 10문항으로 무료 점검하세요. 답변은 서버에 저장되지 않습니다.">
+<meta name="description" content="AI 에이전트의 권한, 승인, 로그, 비용 통제를 10문항으로 무료 점검하세요. 답변은 서버에 저장되지 않습니다. 20문항 자가진단 키트($19)와 크몽 전문가 진단으로 이어집니다.">
 <style>
 :root{--bg:#0b1220;--card:#121c30;--line:#24314d;--text:#eef2f8;--muted:#a9b6ca;--accent:#2dd4bf;--warn:#fbbf24;--danger:#fb7185}
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
@@ -28,6 +28,23 @@ button{background:var(--accent);color:#04211c;font-size:16px}
 #score{font-size:44px;font-weight:900;line-height:1}
 .result-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .result-actions .cta{margin:0}
+.cta.primary{background:var(--accent);color:#04211c}
+.cta.accent{background:#D9A441;color:#241802}
+button.secondary{background:transparent;color:var(--text);border:1px solid var(--line);font-weight:700}
+.offers{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0 0;align-items:stretch}
+@media(max-width:720px){.offers{grid-template-columns:1fr}}
+.offer{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column}
+.offer .tag{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.offer h3{margin:6px 0 8px;font-size:18.5px;line-height:1.35}
+.offer p{margin:0 0 10px;font-size:14px;color:var(--muted)}
+.offer ul{margin:0 0 14px;padding-left:18px;font-size:13.5px}
+.offer li{margin:4px 0}
+.offer .price{font-size:28px;font-weight:900;line-height:1;color:#fff}
+.offer .price small{font-size:13px;font-weight:600;color:var(--muted)}
+.offer .actions{margin-top:auto;display:flex;flex-direction:column;gap:8px}
+.offer .cta{margin:0;text-align:center}
+.offer .cta.gold{background:#D9A441;color:#241802}
+.offer .fine{font-size:12px;color:var(--muted);margin:10px 0 0;line-height:1.6}
 #copy-status{margin:10px 0 0}
 table{width:100%;border-collapse:collapse;font-size:14px}th,td{border-bottom:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}
 details{border-bottom:1px solid var(--line);padding:14px 0}summary{cursor:pointer;font-weight:700}
@@ -39,7 +56,7 @@ details{border-bottom:1px solid var(--line);padding:14px 0}summary{cursor:pointe
 <main>
 <p class="eyebrow">AGENT GUARDIAN · 무료 자가진단</p>
 <h1>당신의 AI 에이전트,<br>지금 안전하게 일하고 있습니까?</h1>
-<p class="lead">AI 에이전트 운영 로그 점검·리포트를 시작하기 전, 권한 과다, 승인 없는 외부 발송, 비용 폭주를 10문항으로 확인하세요. 답변은 이 브라우저 안에서만 계산되며 서버에 저장되지 않습니다.</p>
+<p class="lead">AI 에이전트 운영 로그 점검·리포트를 시작하기 전, 권한 과다, 승인 없는 외부 발송, 비용 폭주를 10문항으로 확인하세요. 답변은 이 브라우저 안에서만 계산되며 서버에 저장되지 않습니다. 15분 전체 점검을 원하면 <a href="#offers" style="color:var(--accent);font-weight:700">자가진단 키트($19)</a>나 <a href="#offers" style="color:var(--accent);font-weight:700">크몽 전문가 진단</a>으로 바로 이어집니다.</p>
 
 <section class="grid" aria-label="주요 위험">
 <article class="card"><h3>권한 과다·비밀 노출</h3><p>필요 이상의 도구 권한과 로그 속 비밀키는 사고 범위를 키웁니다.</p></article>
@@ -59,17 +76,65 @@ details{border-bottom:1px solid var(--line);padding:14px 0}summary{cursor:pointe
 <p id="advice"></p>
 <p id="missing"></p>
 <div class="result-actions">
-<a class="cta" id="inquiry-mail" href="mailto:usnam1280@gmail.com?subject=%5BAgent%20Guardian%5D%20%EB%AC%B4%EB%A3%8C%20%EC%A7%84%EB%8B%A8%20%EB%AC%B8%EC%9D%98">이 결과로 진단 문의하기</a>
-<button type="button" id="copy-inquiry">문의 내용 복사하기</button>
-<a class="cta secondary" href="#sample">샘플 리포트 먼저 보기</a>
+<!-- Primary conversion: $19 Self-Diagnosis Kit — direct Polar checkout -->
+<a class="cta primary" href="https://buy.polar.sh/polar_cl_ZNeNaz8XqMVu2qo63flEbZEOgaB5nxtd7NGra41jfca" target="_blank" rel="noopener">15분 자가진단 키트 받기 — $19 (₩19,000) →</a>
+<!-- SWAP TO #942412 WHEN APPROVED: replace https://kmong.com/gig/916723 (199,000원~) with https://kmong.com/gig/942412 (Agent Guardian AI 에이전트 진단 리포트 · 49,000원~ · STANDARD 49,000 / DELUXE 99,000 / PREMIUM 149,000) as soon as #942412 is approved. -->
+<a class="cta accent" href="https://kmong.com/gig/916723" target="_blank" rel="noopener">전문가 진단 (크몽 · 199,000원~) →</a>
+<a class="cta secondary" id="inquiry-mail" href="mailto:usnam1280@gmail.com?subject=%5BAgent%20Guardian%5D%20%EB%AC%B4%EB%A3%8C%20%EC%A7%84%EB%8B%A8%20%EB%AC%B8%EC%9D%98">이 결과로 진단 문의하기</a>
+<button type="button" id="copy-inquiry" class="secondary">문의 내용 복사하기</button>
+<a class="cta secondary" href="#offers">유료 옵션 보기</a>
 </div>
+<p class="small">위 10문항 점수는 빠른 예/아니오 점검입니다. 20문항·5개 통제 영역·등급별 처방까지 담은 <b>15분 자가진단 키트</b>는 $19(한국 결제 시 ₩19,000) 영문 PDF 11쪽의 일회성 다운로드이고, 로그와 권한 구조까지 함께 보는 <b>전문가 진단</b>은 크몽에서 신청할 수 있습니다.</p>
 <p class="small">문의 버튼은 사용자의 메일 앱을 열 뿐, 이 페이지가 답변을 저장하거나 자동 발송하지 않습니다. 비밀키와 고객 개인정보는 보내지 마세요.</p>
 <p class="small" id="copy-status" role="status" aria-live="polite"></p>
 </div>
 </fieldset>
 </form>
 
-<section class="card" id="sample">
+<section id="offers" aria-labelledby="offers-title" style="margin-top:28px">
+<h2 id="offers-title">무료 점검 다음, 바로 할 수 있는 두 가지</h2>
+<p class="small" style="margin-top:6px">무료 10문항 점수는 예비 점검입니다. 같은 문제를 더 깊게 보려면 아래 두 경로 중 하나를 고르면 됩니다.</p>
+<div class="offers">
+  <!-- 01 · 15-Minute Self-Diagnosis Kit — $19 one-time, Polar direct checkout -->
+  <article class="offer">
+    <span class="tag">즉시 다운로드 · 일회성 결제</span>
+    <h3>AI Agent 15-Minute Self-Diagnosis Kit — 20문항 채점표</h3>
+    <p>무료 10문항 점검을 20문항·5개 통제 영역으로 넓힌 영문 PDF 11쪽. 가장 약한 영역 하나를 골라 이번 주에 무엇을 고칠지까지 정리합니다.</p>
+    <ul>
+      <li>5개 영역 × 4문항, 0~3점 채점 (총 60점)</li>
+      <li>RED / AMBER / YELLOW / GREEN 4개 위험 등급과 상한 규칙</li>
+      <li>등급별 처방, 결과표, 월간 점수 기록표, 20항목 비행 전 체크리스트</li>
+      <li>복사용 템플릿 5종 — 승인 경계표, 중단 규칙 블록, 주간 검토 로그, 일시정지 공지, 범위 변경 한 줄</li>
+    </ul>
+    <div class="price">$19 <small>· 한국 결제 시 ₩19,000 · 한 번 결제</small></div>
+    <div class="actions" style="margin-top:12px">
+      <a class="cta primary" href="https://buy.polar.sh/polar_cl_ZNeNaz8XqMVu2qo63flEbZEOgaB5nxtd7NGra41jfca" target="_blank" rel="noopener">Polar에서 바로 받기 — $19 (₩19,000) →</a>
+    </div>
+    <p class="fine">영문 PDF 11쪽 · A4 인쇄용 · 구독 없음. 결제·다운로드는 Polar가 처리합니다. 디지털 다운로드 상품이라 환불은 판매처(Polar) 정책을 따르며, 파일이 열리지 않거나 페이지가 빠진 경우 메일로 알려 주시면 다시 보내 드립니다.</p>
+  </article>
+
+  <!-- 02 · Expert Diagnostic Report — live Kmong gig #916723 -->
+  <article class="offer">
+    <span class="tag">전문가 진단 · 크몽</span>
+    <h3>AI 에이전트 진단 리포트 (국내 · 크몽)</h3>
+    <p>마스킹된 행동 로그와 권한·승인 구조를 함께 검토해 발견 사항, 위험도, 우선 조치를 보고서로 정리합니다.</p>
+    <ul>
+      <li>운영 로그, 권한·승인 경계, 비용 상한과 중단 규칙 검토</li>
+      <li>산출물: 진단 리포트 · 우선순위 액션 목록 · 30일 개선 로드맵</li>
+      <li>국내 결제와 상담은 크몽에서 진행합니다</li>
+    </ul>
+    <div class="price">199,000원~ <small>· 크몽 AI·클라우드 진단</small></div>
+    <div class="actions" style="margin-top:12px">
+      <!-- SWAP TO #942412 WHEN APPROVED: replace https://kmong.com/gig/916723 with https://kmong.com/gig/942412 (Agent Guardian AI 에이전트 진단 리포트 · 49,000원~ · STANDARD 49,000 / DELUXE 99,000 / PREMIUM 149,000) as soon as #942412 is approved. -->
+      <a class="cta gold" href="https://kmong.com/gig/916723" target="_blank" rel="noopener">크몽에서 전문가 진단 보기 — 199,000원~ →</a>
+    </div>
+    <p class="fine">로그와 설정을 확인한 뒤 위험과 개선 우선순위를 제시하며, 보안을 보장하지는 않습니다. 비밀키와 고객 개인정보는 보내지 마세요.</p>
+  </article>
+</div>
+<p class="small" style="margin-top:12px">프롬프트·업무 자동화 세팅이 필요하면 <a href="https://kmong.com/gig/907682" target="_blank" rel="noopener" style="color:var(--accent)">크몽 맞춤 세팅 (29,000원~)</a>도 있습니다.</p>
+</section>
+
+<section class="card" id="sample" style="margin-top:28px">
 <h2>유료 진단에서는 무엇을 받나요?</h2>
 <p>가상 사례 기준 샘플입니다. 실제 고객 사례가 아닙니다.</p>
 <table>
@@ -83,7 +148,8 @@ details{border-bottom:1px solid var(--line);padding:14px 0}summary{cursor:pointe
 </tbody>
 </table>
 <p>산출물: 진단 리포트, 우선순위 액션 목록, 30일 개선 로드맵, 모니터링 전환 판단 기준.</p>
-<a class="cta" href="https://kmong.com/gig/916723">국내 유료 진단: 크몽 AI·클라우드 진단 (199,000원부터)</a>
+<!-- SWAP TO #942412 WHEN APPROVED: replace https://kmong.com/gig/916723 with https://kmong.com/gig/942412 (Agent Guardian AI 에이전트 진단 리포트 · 49,000원~ · STANDARD 49,000 / DELUXE 99,000 / PREMIUM 149,000) as soon as #942412 is approved. -->
+<a class="cta" href="https://kmong.com/gig/916723" target="_blank" rel="noopener">국내 유료 진단: 크몽 AI·클라우드 진단 (199,000원부터)</a>
 <p class="small">프롬프트 세팅이 필요하시면 <a href="https://kmong.com/gig/907682">크몽 맞춤 세팅</a>도 있습니다.</p>
 <a class="cta secondary" href="https://usnam.gumroad.com/l/ugvssx?utm_source=agentguardian&amp;utm_medium=diagnosis&amp;utm_campaign=agent_guardian_mvp">AI·클라우드 진단 신청 ($149)</a>
 <a class="cta secondary" href="https://usnam.gumroad.com/l/qqbhfk?utm_source=agentguardian&amp;utm_medium=diagnosis&amp;utm_campaign=agent_guardian_mvp">플로우랩 구축 보기 ($149)</a>
@@ -97,9 +163,11 @@ details{border-bottom:1px solid var(--line);padding:14px 0}summary{cursor:pointe
 <details><summary>진단 후 바로 구독해야 하나요?</summary><p>아니요. 먼저 P0 조치부터 정리하고, 모니터링이 필요한 경우에만 전환을 판단합니다.</p></details>
 <details><summary>보안을 보장하나요?</summary><p>보장은 하지 않습니다. 확인 가능한 구조와 로그를 기준으로 위험과 개선 우선순위를 제시합니다.</p></details>
 <details><summary>어떤 조직에 맞나요?</summary><p>외부 발송, 결제, 고객 응대, 데이터 변경을 AI 에이전트에게 맡기기 시작한 팀에 맞습니다.</p></details>
+<details><summary>무료 자가진단과 $19 자가진단 키트는 어떻게 다른가요?</summary><p>무료 점검은 이 페이지에서 10문항 예/아니오로 빠르게 보는 예비 점검입니다. $19 키트는 영문 PDF 11쪽으로, 5개 통제 영역(목표 지표, 사람 승인 경계, 롤백과 수동 전환, 비용 상한과 중단 규칙, 주간 지표 점검)을 각 4문항·0~3점으로 채점하고, 4개 위험 등급과 상한 규칙, 등급별 처방, 복사용 템플릿 5종까지 담았습니다.</p></details>
+<details><summary>자가진단 키트는 어떤 형식이고 환불이 되나요?</summary><p>영문 PDF 11쪽(A4 인쇄용 워크시트)이며 결제 후 바로 다운로드됩니다. $19 일회성 결제(한국 결제 시 ₩19,000)로 구독은 없고, 결제·다운로드는 Polar가 처리합니다. 디지털 다운로드 상품이라 환불은 판매처(Polar) 정책을 따르며, 파일이 열리지 않거나 페이지가 빠진 경우 메일로 알려 주시면 다시 보내 드립니다.</p></details>
 </section>
 
-<p class="small">Agent Guardian은 TechHeal Guardian의 행동 이상탐지 관점을 AI 에이전트 운영에 적용한 진단·모니터링 모델입니다. 이 페이지 제작에는 AI가 사용됐습니다.</p>
+<p class="small">Agent Guardian은 AI 에이전트가 회사 대신 일할 때 사고 전에 권한을 기록·판정·차단하는 'AI 에이전트 실행 방화벽'(AI 에이전트 실행 거버넌스) 모델입니다. TechHeal Guardian의 행동 이상탐지 관점을 AI 에이전트 운영에 적용했으며, 이 페이지의 자가진단은 보안·법률·컴플라이언스 자문을 대신하지 않습니다. 이 페이지 제작에는 AI가 사용됐습니다.</p>
 </main>
 <script>
 const questions=[
